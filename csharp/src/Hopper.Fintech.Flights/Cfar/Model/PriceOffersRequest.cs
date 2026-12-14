@@ -36,7 +36,7 @@ namespace Hopper.Fintech.Flights.Cfar.Model
         /// <param name="currency">Currency of all pricing fields within the request.</param>
         /// <param name="itinerary">itinerary</param>
         /// <param name="billingJurisdiction">Billing information of the user buying the product(s). Recommended for accurate tax calculations at the price offer step, especially if HTS is merchant of record, to avoid corrections at the create order step since it would be after the user has clicked &#39;book&#39;.</param>
-        /// <param name="userId">The ID of a user as defined by the partner</param>
+        /// <param name="userId">A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.</param>
         [JsonConstructor]
         public PriceOffersRequest(List<string> offerIds, string currency, AncillaryItinerary itinerary, Option<BillingJurisdiction?> billingJurisdiction = default, Option<string?> userId = default)
         {
@@ -92,9 +92,9 @@ namespace Hopper.Fintech.Flights.Cfar.Model
         public Option<string?> UserIdOption { get; private set; }
 
         /// <summary>
-        /// The ID of a user as defined by the partner
+        /// A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.
         /// </summary>
-        /// <value>The ID of a user as defined by the partner</value>
+        /// <value>A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.</value>
         [JsonPropertyName("user_id")]
         public string? UserId { get { return this.UserIdOption.Value; } set { this.UserIdOption = new(value); } }
 

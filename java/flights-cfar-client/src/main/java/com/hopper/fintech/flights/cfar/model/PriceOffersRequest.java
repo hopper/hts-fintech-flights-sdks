@@ -173,7 +173,7 @@ public class PriceOffersRequest {
   }
 
   /**
-   * The ID of a user as defined by the partner
+   * A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.
    * @return userId
    */
   @javax.annotation.Nullable

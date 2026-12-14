@@ -39,7 +39,7 @@ namespace Hopper.Fintech.Flights.Cfar.Model
         /// <param name="pointOfSale">Two character country code where the offer(s) are being sold, in ISO 3166-1 format.</param>
         /// <param name="trip">trip</param>
         /// <param name="billingJurisdiction">Billing information of the user buying the product(s). Recommended for accurate tax calculations, especially if HTS is merchant of record. Optional - taxes are approximated based on point_of_sale if not provided.</param>
-        /// <param name="userId">The ID of a user as defined by the partner</param>
+        /// <param name="userId">A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.</param>
         [JsonConstructor]
         public CreateSyntheticFaresRequest(string sessionId, string currency, List<SyntheticFareItinerary> itineraries, Channel channel, string pointOfSale, Option<Trip?> trip = default, Option<BillingJurisdiction?> billingJurisdiction = default, Option<string?> userId = default)
         {
@@ -125,9 +125,9 @@ namespace Hopper.Fintech.Flights.Cfar.Model
         public Option<string?> UserIdOption { get; private set; }
 
         /// <summary>
-        /// The ID of a user as defined by the partner
+        /// A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.
         /// </summary>
-        /// <value>The ID of a user as defined by the partner</value>
+        /// <value>A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.</value>
         [JsonPropertyName("user_id")]
         public string? UserId { get { return this.UserIdOption.Value; } set { this.UserIdOption = new(value); } }
 
