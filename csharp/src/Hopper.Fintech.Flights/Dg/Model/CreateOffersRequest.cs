@@ -40,7 +40,7 @@ namespace Hopper.Fintech.Flights.Dg.Model
         /// <param name="merchandisingContext">merchandisingContext</param>
         /// <param name="priced">Type of offer requested; priced or not. A priced offer can be used to create an order, but has lower rate limits and adds a bit of latency. This should be aligned with the booking flow of the partner: if the offer is made on itineraries that are repriced later in the flow then it’s best to keep it as false here and then call the Price Offers endpoint later in the flow. But if the itinerary is already after the price quote step on the partner side and it might be the final prices we get then setting this option to true returns offers that are priced and can therefore be used as is in the Create Order endpoint, without having to call the Price Offers endpoint. It’s an optimization to facilitate the integration on the partner side. Default: false.</param>
         /// <param name="billingJurisdiction">Billing jurisdiction of the user buying the product(s). Recommended for accurate tax calculations at the price offer step, especially if HTS is merchant of record, to avoid corrections at the create order step since it would be after the user has clicked &#39;book&#39;. This information is usually not known at this step of the flow, but if the offers are created deep in the funnel it might be available, and if setting priced&#x3D;true to be able to use the offers in the create order endpoint, then it’s important to use this information here to have accurate pricing. Otherwise it’s optional and the price taxes are approximated based on point_of_sale.</param>
-        /// <param name="userId">User ID in the partner system. This is used for fraud prevention to knock out offers for users flagged as fraudulent.</param>
+        /// <param name="userId">A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.</param>
         /// <param name="entryPoint">Entry point from which the disruption offer is being presented to the user. If not provided, defaults to in_funnel for pre-booking and my_trips for post-booking contexts.</param>
         [JsonConstructor]
         public CreateOffersRequest(string sessionId, string currency, AncillaryItinerary itinerary, Channel channel, string pointOfSale, MerchandisingContext merchandisingContext, Option<bool?> priced = default, Option<BillingJurisdiction?> billingJurisdiction = default, Option<string?> userId = default, Option<string?> entryPoint = default)
@@ -135,9 +135,9 @@ namespace Hopper.Fintech.Flights.Dg.Model
         public Option<string?> UserIdOption { get; private set; }
 
         /// <summary>
-        /// User ID in the partner system. This is used for fraud prevention to knock out offers for users flagged as fraudulent.
+        /// A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.
         /// </summary>
-        /// <value>User ID in the partner system. This is used for fraud prevention to knock out offers for users flagged as fraudulent.</value>
+        /// <value>A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.</value>
         [JsonPropertyName("user_id")]
         public string? UserId { get { return this.UserIdOption.Value; } set { this.UserIdOption = new(value); } }
 

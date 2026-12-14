@@ -3565,7 +3565,7 @@
             "$ref": "#/components/schemas/billing_info"
           },
           "user_id": {
-            "description": "Partner's unique ID of the user making the purchase. This is used for fraud prevention.",
+            "description": "A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.",
             "examples": [
               "33bb4eb2-2937-4bd3-97b1-7796206712f0"
             ],
@@ -3760,7 +3760,10 @@
             "description": "Billing jurisdiction of the user buying the product(s). Recommended for accurate tax calculations at the price offer step, especially if HTS is merchant of record, to avoid corrections at the create order step since it would be after the user has clicked 'book'. This information is usually not known at this step of the flow, but if the offers are created deep in the funnel it might be available, and if setting priced=true to be able to use the offers in the create order endpoint, then it\u2019s important to use this information here to have accurate pricing. Otherwise it\u2019s optional and the price taxes are approximated based on point_of_sale."
           },
           "user_id": {
-            "description": "User ID in the partner system. This is used for fraud prevention to knock out offers for users flagged as fraudulent.",
+            "description": "A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.",
+            "examples": [
+              "33bb4eb2-2937-4bd3-97b1-7796206712f0"
+            ],
             "type": "string"
           },
           "entry_point": {
@@ -3830,7 +3833,7 @@
             "type": "string"
           },
           "user_id": {
-            "description": "User ID in the partner system.",
+            "description": "A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.",
             "examples": [
               "33bb4eb2-2937-4bd3-97b1-7796206712f0"
             ],
@@ -7912,7 +7915,7 @@
             "description": "Billing jurisdiction of the user buying the product(s). Recommended for accurate tax calculations at the price offer step, especially if HTS is merchant of record, to avoid corrections at the create order step since it would be after the user has clicked 'book'."
           },
           "user_id": {
-            "description": "The ID of a user as defined by the partner",
+            "description": "A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.",
             "examples": [
               "33bb4eb2-2937-4bd3-97b1-7796206712f0"
             ],

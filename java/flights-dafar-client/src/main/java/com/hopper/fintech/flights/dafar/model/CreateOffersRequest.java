@@ -266,7 +266,7 @@ public class CreateOffersRequest {
   }
 
   /**
-   * User ID in the partner system. This is used for fraud prevention to knock out offers for users flagged as fraudulent.
+   * A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.
    * @return userId
    */
   @javax.annotation.Nullable

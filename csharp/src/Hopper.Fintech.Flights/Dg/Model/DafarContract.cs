@@ -42,7 +42,7 @@ namespace Hopper.Fintech.Flights.Dg.Model
         /// <param name="expiresAt">Date and time at which the contract will expire, once purchased, as a UTC RFC3339 formatted datetime.</param>
         /// <param name="bookingReferences">Record locators if PSS, Order ID if OMS, etc. Used to retrieve the flight booking later. It&#39;s a dictionary of key/value pairs. The keys can be anything, but they are referenced in the configuration when retrieving the booking, so those must align.</param>
         /// <param name="exercises">Details of how this contract was exercised (payout and/or rebook). Always present as a list. Populated when exercised, empty otherwise.</param>
-        /// <param name="userId">User ID in the partner system.</param>
+        /// <param name="userId">A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.</param>
         /// <param name="payout">payout</param>
         /// <param name="itinerary">itinerary</param>
         [JsonConstructor]
@@ -142,9 +142,9 @@ namespace Hopper.Fintech.Flights.Dg.Model
         public Option<string?> UserIdOption { get; private set; }
 
         /// <summary>
-        /// User ID in the partner system.
+        /// A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.
         /// </summary>
-        /// <value>User ID in the partner system.</value>
+        /// <value>A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.</value>
         [JsonPropertyName("user_id")]
         public string? UserId { get { return this.UserIdOption.Value; } set { this.UserIdOption = new(value); } }
 

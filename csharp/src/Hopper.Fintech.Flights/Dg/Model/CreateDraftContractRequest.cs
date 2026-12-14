@@ -40,7 +40,7 @@ namespace Hopper.Fintech.Flights.Dg.Model
         /// <param name="contactInfo">Contact information of the user buying the product(s).</param>
         /// <param name="payments">DEPRECATED: Use payment_information instead. List of payment methods used to pay for the booking (includes flights and ancillaries). Payments should equate to the total amount for which a partner is the MoR, e.g. if the partner is collecting the ancillary price, the total of the payments should be inclusive of the price. Must include a tokenized payment card if HTS is merchant of record.</param>
         /// <param name="billingInfo">billingInfo</param>
-        /// <param name="userId">Partner&#39;s unique ID of the user making the purchase. This is used for fraud prevention.</param>
+        /// <param name="userId">A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.</param>
         [JsonConstructor]
         public CreateDraftContractRequest(string offerId, string currency, string locale, PaymentInformation paymentInformation, MerchantOfRecord merchantOfRecord, ContactInfo contactInfo, Option<List<ProvidedPayment>?> payments = default, Option<BillingInfo?> billingInfo = default, Option<string?> userId = default)
         {
@@ -134,9 +134,9 @@ namespace Hopper.Fintech.Flights.Dg.Model
         public Option<string?> UserIdOption { get; private set; }
 
         /// <summary>
-        /// Partner&#39;s unique ID of the user making the purchase. This is used for fraud prevention.
+        /// A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.
         /// </summary>
-        /// <value>Partner&#39;s unique ID of the user making the purchase. This is used for fraud prevention.</value>
+        /// <value>A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.</value>
         [JsonPropertyName("user_id")]
         public string? UserId { get { return this.UserIdOption.Value; } set { this.UserIdOption = new(value); } }
 

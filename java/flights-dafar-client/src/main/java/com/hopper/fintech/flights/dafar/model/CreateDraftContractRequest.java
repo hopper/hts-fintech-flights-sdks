@@ -277,7 +277,7 @@ public class CreateDraftContractRequest {
   }
 
   /**
-   * Partner&#39;s unique ID of the user making the purchase. This is used for fraud prevention.
+   * A stable ID for the user, defined by the partner. Used for behavior analysis and fraud prevention.
    * @return userId
    */
   @javax.annotation.Nullable
